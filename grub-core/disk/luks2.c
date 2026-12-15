@@ -185,6 +185,11 @@ luks2_parse_keyslot (grub_luks2_keyslot_t *out, const grub_json_t *keyslot)
       grub_json_getstring (&out->af.hash, &af, "hash"))
     return grub_error (GRUB_ERR_BAD_ARGUMENT, "Missing AF parameters");
 
+  if (out->key_size <= 0 || out->key_size > GRUB_CRYPTODISK_MAX_KEYLEN)
+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid keyslot key size");
+  if (out->area.key_size <= 0 || out->area.key_size > GRUB_CRYPTODISK_MAX_KEYLEN)
+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid key area key size"); 
+
   return GRUB_ERR_NONE;
 }
 
